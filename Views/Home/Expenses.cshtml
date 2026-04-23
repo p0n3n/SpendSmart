@@ -1,0 +1,48 @@
+﻿@model IEnumerable<SpendSmart.Models.Expense>
+
+<div class="container text-center mt-5">
+    <!-- 1. The Home Design (Top Part) -->
+    <h1 class="display-4">Welcome To My SpendingList</h1>
+    <div class="mb-4">
+        <a asp-controller="Home" asp-action="Expenses" class="btn btn-primary">Overview</a>
+        <a asp-controller="Home" asp-action="CreateEditExpense" class="btn btn-secondary">Create new</a>
+    </div>
+
+    <hr style="width: 60%; margin: 30px auto;" />
+
+    <!-- 2. Centralized Headings (Expenses is now larger) -->
+    <h1 class="display-4 mt-2">Expenses</h1>
+
+    <hr style="width: 60%; margin: 30px auto;" />
+
+    <h4 class="mb-4">Total Expenses: $@ViewBag.Total</h4>
+
+    <!-- 3. Simple Standard Table -->
+    <table class="table mt-4">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Value</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null)
+            {
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.Id</td>
+                        <td>$@item.Value</td>
+                        <td>@item.Description</td>
+                        <td>
+                            <a asp-action="CreateEditExpense" asp-route-id="@item.Id" class="btn btn-sm btn-info">Edit</a>
+                            <a asp-action="DeleteExpense" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,15 @@
+﻿@model IEnumerable<SpendSmart.Models.Expense>
+
+@{
+    ViewData["Title"] = "Home Page";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome To My SpendingList</h1>
+
+    @* Keep your original navigation buttons *@
+    <div class="mb-4">
+        <a asp-controller="Home" asp-action="Expenses" class="btn btn-primary">Overview</a>
+        <a asp-controller="Home" asp-action="CreateEditExpense" class="btn btn-secondary">Create new</a>
+    </div>
+</div>
